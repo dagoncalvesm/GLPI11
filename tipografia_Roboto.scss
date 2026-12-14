@@ -1,0 +1,641 @@
+/*#####################################################################
+#
+#   LA SALLE · SERVICE DESK
+#   GLPI 11 - Custom Theme
+#   Autor: 
+#
+######################################################################*/
+
+/*======================================================================
+= 1. IMPORTS
+======================================================================*/
+/* Material Symbols */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+/* Roboto */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+
+/*======================================================================
+= 2. VARIABLES GLOBALES
+======================================================================*/
+
+:root {
+
+    /* Tipografía */
+    --tblr-font-sans-serif: 'Roboto', Arial, sans-serif;
+
+    /* Color corporativo La Salle */
+    --tblr-primary: #143DC1;
+    --tblr-primary-rgb: 20, 61, 193;
+    --tblr-link-color: #143DC1;
+    --tblr-link-color-rgb: 20, 61, 193;
+
+    /* Colores auxiliares */
+    --tblr-primary-fg: #FFFFFF;
+    --tblr-focus-ring-color: rgba(20, 61, 193, 0.25);
+
+    /* Menú principal de GLPI */
+    --glpi-mainmenu-bg: #143DC1;
+    --glpi-mainmenu-fg: #FFFFFF;
+}
+
+/*======================================================================
+= 3. ESTILOS GLOBALES
+======================================================================*/
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+input,
+select,
+textarea,
+button {
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+/* No sobrescribir las fuentes de iconos */
+i,
+svg,
+[class^="ti-"],
+[class*=" ti-"],
+[class^="fa-"],
+[class*=" fa-"] {
+    font-family: inherit;
+}
+
+/*======================================================================
+= 4. PORTAL SELF SERVICE
+======================================================================*/
+/* Barra superior */
+.topbar{background:#021042 !important}
+/* Banner */
+body.helpdesk .search-banner{background:linear-gradient(135deg,#143DC1 0%,#021042 100%) !important}
+/* Tarjetas */
+body.helpdesk .search-banner h1{color:#fff !important}
+/* Botones */
+.btn-primary{background:#143DC1 !important;border-color:#143DC1 !important;color:#fff !important}
+/* Enlaces */
+a{color:#143DC1}
+/* Ilustracions La Salle */
+.search-banner .scene svg{display:none !important}
+.search-banner .scene{background-repeat:no-repeat;background-size:contain}
+.search-banner .scene-left{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 424" fill="none"%3E%3Cpolygon points="6,392 561,392 555,398 0,398" fill="%238FA8F5"/%3E%3Cpolygon points="49,356 379,356 370,392 40,392" fill="%234D6FE0"/%3E%3Cpolygon points="69,330 339,330 332,356 62,356" fill="%238FA8F5"/%3E%3Cdefs%3E%3Cmask id="m" maskUnits="userSpaceOnUse" x="90" y="70" width="900" height="670"%3E%3Crect x="90" y="70" width="900" height="670" fill="%23fff"/%3E%3Cpath fill="%23000" d="M188.42,700.31c0,2.18-.34,4.19-1.01,6.02-.68,1.84-1.68,3.43-3.02,4.77-1.34,1.35-3,2.41-5,3.17-1.99.76-4.29,1.14-6.9,1.14s-4.96-.37-6.95-1.14-3.66-1.82-5-3.17c-1.33-1.34-2.34-2.94-3.02-4.77-.68-1.83-1.02-3.83-1.02-6.02v-22.59h8.35v22.27c0,1.15.19,2.2.56,3.17.38.97.9,1.81,1.58,2.51.68.71,1.49,1.27,2.43,1.66.95.4,1.97.6,3.07.6s2.12-.2,3.05-.6c.93-.39,1.73-.95,2.41-1.66.68-.7,1.2-1.54,1.58-2.51.38-.97.56-2.03.56-3.17v-22.27h8.34v22.59Z"/%3E%3Cpath fill="%23000" d="M196.51,677.72h10.9l15.47,25.55h.1v-25.55h8.02v36.76h-10.49l-15.88-26.17h-.1v26.17h-8.02v-36.76Z"/%3E%3Cpath fill="%23000" d="M240.08,677.72h8.56v36.76h-8.56v-36.76Z"/%3E%3Cpath fill="%23000" d="M253.14,677.72h9.61l9.45,24.09h.1l9.61-24.09h9.02l-15.77,36.76h-6.75l-15.28-36.76Z"/%3E%3Cpath fill="%23000" d="M295.87,677.72h26.4v7.48h-17.84v6.85h16.85v7.47h-16.85v7.48h18.83v7.47h-27.39v-36.76Z"/%3E%3Cpath fill="%23000" d="M328.47,677.72h15.04c1.97,0,3.85.19,5.62.55s3.33.97,4.67,1.82c1.33.85,2.39,1.98,3.18,3.42.79,1.44,1.18,3.23,1.18,5.37,0,2.59-.71,4.81-2.14,6.62s-3.51,2.97-6.26,3.45l9.88,15.52h-10.26l-8.12-14.7h-4.23v14.7h-8.56v-36.76ZM337.03,692.93h5.05c.77,0,1.59-.02,2.44-.07s1.64-.21,2.33-.48c.7-.26,1.27-.66,1.73-1.22.45-.55.69-1.33.69-2.34,0-.93-.2-1.67-.6-2.23-.4-.55-.91-.97-1.54-1.27-.62-.29-1.33-.5-2.14-.6s-1.59-.16-2.36-.16h-5.6v8.36Z"/%3E%3Cpath fill="%23000" d="M383.79,686.7c-.7-.83-1.64-1.44-2.83-1.84-1.19-.39-2.32-.6-3.37-.6-.63,0-1.27.07-1.92.21-.66.14-1.28.36-1.87.65-.59.3-1.06.68-1.43,1.17-.37.49-.55,1.07-.55,1.77,0,1.11.44,1.95,1.32,2.54s1.98,1.1,3.32,1.51c1.33.41,2.77.83,4.31,1.24,1.53.42,2.97,1.01,4.3,1.77,1.34.76,2.44,1.79,3.32,3.07.88,1.27,1.32,2.99,1.32,5.14s-.4,3.82-1.21,5.34c-.81,1.53-1.89,2.79-3.27,3.79-1.37,1-2.96,1.75-4.77,2.23-1.81.49-3.72.72-5.74.72-2.52,0-4.86-.36-7.02-1.09-2.16-.72-4.17-1.9-6.04-3.53l6.09-6.34c.88,1.12,1.98,1.97,3.32,2.57,1.33.61,2.72.91,4.14.91.69,0,1.4-.08,2.11-.24s1.35-.38,1.92-.69c.56-.32,1.02-.71,1.37-1.2s.52-1.05.52-1.72c0-1.11-.45-1.97-1.34-2.61-.9-.64-2.03-1.19-3.37-1.64-1.35-.44-2.82-.9-4.39-1.34-1.58-.45-3.04-1.05-4.39-1.82s-2.48-1.77-3.37-3.02c-.89-1.24-1.34-2.88-1.34-4.93s.41-3.7,1.24-5.19,1.92-2.74,3.29-3.74c1.37-1,2.96-1.76,4.75-2.25,1.79-.51,3.64-.75,5.54-.75,2.2,0,4.32.29,6.37.88,2.05.59,3.9,1.58,5.54,2.97l-5.87,6.07Z"/%3E%3Cpath fill="%23000" d="M397.61,677.72h8.56v36.76h-8.56v-36.76Z"/%3E%3Cpath fill="%23000" d="M423.14,684.88h-11.09v-7.16h30.74v7.16h-11.09v29.6h-8.56v-29.6Z"/%3E%3Cpath fill="%23000" d="M456.07,677.72h7.08l16.9,36.76h-9.66l-3.35-7.79h-15.09l-3.24,7.79h-9.44l16.79-36.76ZM459.36,688.42l-4.72,11.42h9.49l-4.77-11.42Z"/%3E%3Cpath fill="%23000" d="M488.72,684.88h-11.09v-7.16h30.74v7.16h-11.09v29.6h-8.56v-29.6Z"/%3E%3Cpath fill="%23000" d="M529.91,677.72h14.51c1.91,0,3.72.19,5.43.55,1.72.36,3.21.97,4.51,1.82,1.29.85,2.31,1.98,3.06,3.42.76,1.44,1.14,3.23,1.14,5.37,0,2.59-.68,4.81-2.06,6.62s-3.39,2.97-6.04,3.45l9.52,15.52h-9.89l-7.84-14.7h-4.08v14.7h-8.26v-36.76ZM538.17,692.93h4.87c.74,0,1.53-.02,2.36-.07.83-.05,1.58-.21,2.25-.48.67-.26,1.22-.66,1.67-1.22.44-.55.66-1.33.66-2.34,0-.93-.2-1.67-.58-2.23-.39-.55-.88-.97-1.48-1.27-.6-.29-1.29-.5-2.06-.6-.78-.1-1.54-.16-2.28-.16h-5.4v8.36Z"/%3E%3Cpath fill="%23000" d="M577.09,677.72h6.83l16.31,36.76h-9.32l-3.22-7.79h-14.56l-3.13,7.79h-9.11l16.21-36.76ZM580.27,688.42l-4.55,11.42h9.16l-4.61-11.42Z"/%3E%3Cpath fill="%23000" d="M604.6,677.72h12.74l8.81,23.99h.1l8.86-23.99h12.69v36.76h-8.42v-28.19h-.11l-10.04,28.19h-6.43l-9.66-28.19h-.11v28.19h-8.42v-36.76Z"/%3E%3Cpath fill="%23000" d="M655.13,696.11c0-2.95.51-5.61,1.52-8,1.02-2.39,2.44-4.42,4.26-6.1,1.82-1.68,3.97-2.97,6.47-3.88,2.49-.9,5.22-1.34,8.19-1.34s5.68.44,8.18,1.34c2.5.91,4.65,2.19,6.47,3.88,1.82,1.67,3.23,3.71,4.26,6.1,1.01,2.39,1.52,5.05,1.52,8s-.51,5.6-1.52,7.99c-1.02,2.39-2.44,4.42-4.26,6.11-1.82,1.67-3.97,2.97-6.47,3.87-2.49.9-5.22,1.34-8.18,1.34s-5.69-.44-8.19-1.34c-2.5-.9-4.65-2.19-6.47-3.87-1.82-1.68-3.23-3.72-4.26-6.11-1.01-2.39-1.52-5.05-1.52-7.99ZM663.8,696.11c0,1.73.28,3.31.83,4.74.56,1.44,1.35,2.69,2.39,3.74s2.27,1.88,3.71,2.47c1.45.59,3.06.88,4.85.88s3.39-.29,4.84-.88,2.68-1.42,3.71-2.47,1.83-2.3,2.39-3.74c.55-1.44.83-3.02.83-4.74s-.28-3.28-.83-4.73c-.56-1.45-1.35-2.71-2.39-3.76s-2.26-1.87-3.71-2.46-3.06-.89-4.84-.89-3.4.3-4.85.89c-1.44.59-2.68,1.41-3.71,2.46s-1.83,2.32-2.39,3.76c-.55,1.46-.83,3.04-.83,4.73Z"/%3E%3Cpath fill="%23000" d="M702.12,677.72h11.12l15.78,25.55h.1v-25.55h8.19v36.76h-10.7l-16.21-26.17h-.1v26.17h-8.19v-36.76Z"/%3E%3Cpath fill="%23000" d="M763.78,677.72h8.57v29.29h15.85v7.47h-24.42v-36.76Z"/%3E%3Cpath fill="%23000" d="M792.71,677.72h8.57v29.29h15.85v7.47h-24.42v-36.76Z"/%3E%3Cpath fill="%23000" d="M851.87,700.31c0,2.18-.34,4.19-1.03,6.02-.7,1.84-1.74,3.43-3.11,4.77-1.36,1.35-3.08,2.41-5.13,3.17s-4.41,1.14-7.08,1.14-5.08-.37-7.13-1.14c-2.06-.76-3.76-1.82-5.14-3.17-1.37-1.34-2.41-2.94-3.1-4.77-.69-1.83-1.04-3.83-1.04-6.02v-22.59h8.57v22.27c0,1.15.19,2.2.57,3.17.39.97.93,1.81,1.62,2.51.69.71,1.53,1.27,2.5,1.66.96.4,2.02.6,3.15.6s2.18-.2,3.13-.6c.95-.39,1.77-.95,2.47-1.66.69-.7,1.23-1.54,1.61-2.51s.58-2.03.58-3.17v-22.27h8.56v22.59Z"/%3E%3Cpath fill="%23000" d="M859.55,677.72h8.57v29.29h15.85v7.47h-24.42v-36.76Z"/%3E%3Cpath fill="%23000" d="M889.57,677.72h8.57v29.29h15.85v7.47h-24.42v-36.76Z"/%3E%3C/mask%3E%3C/defs%3E%3Cg transform="translate(70,129) scale(0.3) translate(-90,-70)"%3E%3Cg mask="url(%23m)"%3E%3Cg%3E%3Cpath fill="%23fff" d="M90,653v84.69h900v-84.69H90Z"/%3E%3Cpath fill="%23fff" d="M184.28,607.01c-53.57,0-91.15-33.4-94.28-83.15h40.7c3.13,32.35,23.31,49.75,54.27,49.75,26.44,0,43.14-13.22,43.14-30.61,0-18.79-11.13-27.14-43.83-41.05l-31.31-11.48c-39.31-16-56.01-37.57-56.01-67.84,0-38.96,31.31-66.79,75.49-66.79,49.4,0,86.62,30.27,89.06,72.36h-39.31c-3.48-23.66-22.61-39.31-48.7-39.31-22.61,0-38.62,13.22-38.62,31.31,0,16.35,10.78,25.74,38.62,36.18l29.22,10.78c45.57,17.74,63.66,38.27,63.66,70.97,0,41.05-33.05,68.88-82.1,68.88Z"/%3E%3Cpolygon fill="%23fff" points="266.03 280 129.31 280 120.61 315.83 256.99 315.83 266.03 280"/%3E%3Cpolygon fill="%23fff" points="181.49 72.31 142.18 72.31 90 280 129.31 280 181.49 72.31"/%3E%3Cpolygon fill="%23fff" points="658.1 567.7 521.38 567.7 512.68 603.53 649.05 603.53 658.1 567.7"/%3E%3Cpolygon fill="%23fff" points="573.56 360.01 534.25 360.01 482.07 567.7 521.38 567.7 573.56 360.01"/%3E%3Cpolygon fill="%23fff" points="834.13 567.7 697.41 567.7 688.71 603.53 825.09 603.53 834.13 567.7"/%3E%3Cpolygon fill="%23fff" points="749.59 360.01 710.28 360.01 658.1 567.7 697.41 567.7 749.59 360.01"/%3E%3Cpath fill="%23fff" d="M340.48,215.99l35.48-143.68,34.09,143.68h-69.58ZM413.54,72.31h-76.88l-60.88,243.52h39.66l15.31-65.05h88.71l15.31,65.05h39.31l-60.53-243.52Z"/%3E%3Cpath fill="%23fff" d="M340.48,503.69l35.48-143.68,34.09,143.68h-69.58ZM413.54,360.01h-76.88l-60.88,243.52h39.66l15.31-65.05h88.71l15.31,65.05h39.31l-60.53-243.52Z"/%3E%3Crect fill="%23fff" x="868.59" y="461.59" width="113.76" height="34.44"/%3E%3Crect fill="%23fff" x="873.11" y="568.4" width="116.89" height="35.14"/%3E%3Crect fill="%23fff" x="871.37" y="360.01" width="116.89" height="34.79"/%3E%3Crect fill="%23fff" x="852.24" y="360.01" width="39.66" height="243.52"/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cpolygon points="428,300 528,300 510,392 410,392" fill="%230A2A8F" opacity=".55"/%3E%3Cpolygon points="410,256 510,256 492,348 392,348" fill="%234D6FE0" opacity=".8"/%3E%3Crect x="388" y="150" width="124" height="76" rx="14" fill="%23fff"/%3E%3Cpath d="M420 226 l-8 26 l30 -26 z" fill="%23fff"/%3E%3Crect x="408" y="172" width="84" height="9" rx="4.5" fill="%234D6FE0"/%3E%3Crect x="408" y="192" width="54" height="9" rx="4.5" fill="%238FA8F5"/%3E%3C/svg%3E');background-position:left bottom}
+.search-banner .scene-right{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 424" fill="none"%3E%3Cpolygon points="6,392 561,392 555,398 0,398" fill="%238FA8F5"/%3E%3Cpolygon points="69,356 399,356 390,392 60,392" fill="%234D6FE0"/%3E%3Crect x="110" y="214" width="290" height="148" rx="10" fill="%23fff"/%3E%3Crect x="124" y="228" width="262" height="120" rx="4" fill="%230A2A8F"/%3E%3Cpolygon points="124,228 194,228 194,348 124,348" fill="%234D6FE0"/%3E%3Crect x="212" y="246" width="150" height="9" rx="4.5" fill="%23fff"/%3E%3Crect x="212" y="268" width="110" height="9" rx="4.5" fill="%23fff" opacity=".6"/%3E%3Crect x="212" y="290" width="140" height="9" rx="4.5" fill="%23fff" opacity=".6"/%3E%3Crect x="212" y="312" width="90" height="9" rx="4.5" fill="%23fff" opacity=".6"/%3E%3Ccircle cx="159" cy="288" r="22" fill="%23fff"/%3E%3Cpath d="M149 288 l7 8 l14 -17" stroke="%234D6FE0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/%3E%3Cpolygon points="84,362 464,362 450,372 70,372" fill="%238FA8F5"/%3E%3Crect x="300" y="96" width="150" height="76" rx="16" fill="%23fff"/%3E%3Cpath d="M394 172 l12 26 l8 -26 z" fill="%23fff"/%3E%3Ccircle cx="338" cy="134" r="8" fill="%234D6FE0"/%3E%3Ccircle cx="375" cy="134" r="8" fill="%234D6FE0"/%3E%3Ccircle cx="412" cy="134" r="8" fill="%234D6FE0"/%3E%3Ccircle cx="150" cy="130" r="42" fill="%238FA8F5"/%3E%3Cpath d="M122 130 a28 28 0 0 1 56 0" stroke="%230A2A8F" stroke-width="8" stroke-linecap="round"/%3E%3Crect x="114" y="128" width="14" height="26" rx="7" fill="%230A2A8F"/%3E%3Crect x="172" y="128" width="14" height="26" rx="7" fill="%230A2A8F"/%3E%3Cpath d="M180 152 q0 14 -22 14" stroke="%230A2A8F" stroke-width="5" stroke-linecap="round"/%3E%3Cpolygon points="464,250 504,250 490,392 450,392" fill="%238FA8F5" opacity=".5"/%3E%3Cpolygon points="504,250 544,250 530,392 490,392" fill="%234D6FE0" opacity=".7"/%3E%3C/svg%3E');background-position:right bottom}
+.search-banner h1{font-size:0 !important;line-height:1.2}
+.search-banner h1::after{font-size:2.6rem;font-weight:700;color:#fff;content:"Com et podem ajudar?"}
+html[lang^="es"] .search-banner h1::after{content:"¿Cómo podemos ayudarte?"}
+html[lang^="en"] .search-banner h1::after{content:"How can we help you?"}
+
+/*======================================================================
+= 5. FAQ
+======================================================================*/
+/* Introducción */
+.faq-intro{font-size:1.05rem;line-height:1.55;background:#E8ECF9;border-left:4px solid #143DC1;padding:14px 18px;border-radius:10px;margin:0 0 20px;color:#021042}
+/* Títulos */
+.faq-titol{font-weight:700;font-size:1.05rem;color:#021042;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid #E1E5F2}
+/* Pasos */
+ol.faq-pasos{list-style:none;counter-reset:faqpas;padding:0;margin:0 0 18px}
+ol.faq-pasos>li{counter-increment:faqpas;position:relative;padding:12px 16px 12px 58px;margin:0 0 8px;background:#fff;border:1px solid #E1E5F2;border-radius:12px;line-height:1.5}
+ol.faq-pasos>li::before{content:counter(faqpas);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#143DC1;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+/* Listas */
+ul.faq-llista{list-style:none;padding:0;margin:0 0 18px}
+ul.faq-llista>li{position:relative;padding:10px 14px 10px 40px;margin:0 0 6px;background:#F7F8FC;border-radius:10px;line-height:1.5}
+ul.faq-llista>li::before{content:"";position:absolute;left:16px;top:18px;width:10px;height:10px;border-radius:50%;background:#143DC1}
+/* Avisos */
+.faq-avis{background:#FFF6E6;border-left:4px solid #000000;padding:12px 16px;border-radius:10px;margin:16px 0;color:#000000}
+.faq-si-falla{background:#F2F4FA;border:1px dashed #B9C3E3;padding:12px 16px;border-radius:10px;margin:16px 0;color:#021042}
+/* Botones */
+a.faq-boto,a.faq-boto:visited{display:inline-block;background:#143DC1;color:#fff !important;padding:10px 20px;border-radius:999px;font-weight:600;text-decoration:none !important;margin:6px 0}
+a.faq-boto:hover{background:#0F2F96}
+/* Vista artículo */
+main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)){background:#fff;border-radius:16px;padding:32px 40px 8px;box-shadow:0 2px 14px rgba(2,16,66,.08);max-width:980px;margin:24px auto}
+main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .form-field:first-child{display:none}
+main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .form-field .col-form-label.fs-2{display:none}
+main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .form-field:nth-child(2) .form-control-plaintext{display:block;font-size:1.8rem;font-weight:700;line-height:1.25;color:#021042;padding:0 0 14px;margin-bottom:10px;border-bottom:3px solid #143DC1}
+main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .card-footer{font-weight:400 !important;font-size:.85rem;color:#6B7499;background:transparent;border-top:1px solid #E1E5F2;margin:24px -40px 0 !important;padding:14px 40px}
+
+/*======================================================================
+= 6. CATÁLOGO DE SERVICIOS
+======================================================================*/
+
+/* Tarjetas */
+
+/* Categorías */
+
+/* Vista detalle */
+
+/*======================================================================
+= 7. ICONOS PERSONALIZADOS HOME PAGE
+======================================================================*/
+
+/*----------------------------------------------------
+Configuración común
+----------------------------------------------------*/
+a.card svg{display:none !important;}
+
+a.card .aspect-ratio-1{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+a.card .aspect-ratio-1::before{
+
+    font-family:"Material Symbols Outlined";
+    font-size:70px;
+    color:#000;
+
+    font-feature-settings:"liga";
+    -webkit-font-feature-settings:"liga";
+
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/*----------------------------------------------------
+Report an issue
+----------------------------------------------------*/
+
+a[href*="/Form/Render/3"] .aspect-ratio-1::before{
+    content:"report";
+}
+
+
+/*----------------------------------------------------
+Service catalogue
+----------------------------------------------------*/
+
+a[href*="/ServiceCatalog"] .aspect-ratio-1::before{
+    content:"menu_book";
+}
+
+
+/*----------------------------------------------------
+Your tickets
+----------------------------------------------------*/
+
+a[href*="ticket.php"] .aspect-ratio-1::before{
+    content:"mark_unread_chat_alt";
+}
+
+
+/*----------------------------------------------------
+FAQ
+----------------------------------------------------*/
+
+a[href*="/front/helpdesk.faq.php"] .aspect-ratio-1::before{
+    content:"contact_support";
+}
+
+
+/*----------------------------------------------------
+Security Incident
+----------------------------------------------------*/
+
+a[href*="/Form/Render/5"] .aspect-ratio-1::before{
+    content:"shield_question";
+}
+
+
+/*----------------------------------------------------
+Laptop Loan
+----------------------------------------------------*/
+
+a[href*="/Form/Render/6"] .aspect-ratio-1::before{
+    content:"laptop_mac";
+}
+
+/*======================================================================
+= 8. ICONOS PERSONALIZADOS CATÁLOGO DE SERVICIO
+======================================================================*/
+
+/*----------------------------------------------------
+Configuración común
+----------------------------------------------------*/
+/*
+Estructura de cada tarjeta del catálogo:
+.service-catalog-item > .card-body > .d-flex > svg > use[xlink:href="...#asset-laptop"]
+                                              > .ms-4 > a.stretched-link[href="?category=X"]
+El SVG no está dentro del <a>, por eso se identifica con :has() sobre el <use>.
+*/
+
+.service-catalog-item .card-body > .d-flex > svg{display:none !important;}
+
+.service-catalog-item .card-body > .d-flex::before{
+
+    flex-shrink:0;
+    width:100px;
+    height:100px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-family:"Material Symbols Outlined";
+    font-size:70px;
+    line-height:1;
+    color:#000;
+
+    font-feature-settings:"liga";
+    -webkit-font-feature-settings:"liga";
+
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/*----------------------------------------------------
+Loans and equipment
+----------------------------------------------------*/
+
+.service-catalog-item:has(use[*|href$="#asset-laptop"]) .card-body > .d-flex::before{
+    content:"laptop_mac";
+}
+
+/*----------------------------------------------------
+Email and collaboration
+----------------------------------------------------*/
+
+.service-catalog-item:has(use[*|href$="#shared-inbox"]) .card-body > .d-flex::before{
+    content:"folder_shared";
+}
+
+/*----------------------------------------------------
+Security
+----------------------------------------------------*/
+
+.service-catalog-item:has(use[*|href$="#security"]) .card-body > .d-flex::before{
+    content:"shield";
+}
+
+/*----------------------------------------------------
+Websites and servers
+----------------------------------------------------*/
+
+.service-catalog-item:has(use[*|href$="#cloud"]) .card-body > .d-flex::before{
+    content:"language";
+}
+
+/*----------------------------------------------------
+Workplace
+----------------------------------------------------*/
+
+.service-catalog-item:has(use[*|href$="#asset-desktop-1"]) .card-body > .d-flex::before{
+    content:"desktop_windows";
+}
+
+/*----------------------------------------------------
+Report an issue
+----------------------------------------------------*/
+
+.service-catalog-item:has(use[*|href$="#report-issue"]) .card-body > .d-flex::before{
+    content:"report";
+}
+
+/*----------------------------------------------------
+Request a service
+----------------------------------------------------*/
+
+.service-catalog-item:has(use[*|href$="#request-service"]) .card-body > .d-flex::before{
+    content:"menu_book";
+}
+
+/*======================================================================
+= 9. BACKEND GLPI
+======================================================================*/
+
+/*----------------------------------------------------
+Menú lateral
+----------------------------------------------------*/
+
+body:not(.helpdesk) aside.navbar,
+body:not(.helpdesk) .navbar-vertical,
+body:not(.helpdesk) #navbar-menu{
+    background:#143DC1 !important;
+}
+
+/*----------------------------------------------------
+Contenido del menú lateral
+----------------------------------------------------*/
+
+body:not(.helpdesk) aside.navbar .navbar-collapse,
+body:not(.helpdesk) aside.navbar .navbar-nav{
+    background:#143DC1 !important;
+}
+
+
+
+
+
+/*CÓDIGO ANTIGUO*/
+
+/* La Salle · Service Desk — autoservicio */
+
+/* Google Material Symbols */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+//@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu_book');
+
+/* ===== TIPOGRAFÍA ROBOTO ===== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Tipografía */
+  --tblr-font-sans-serif: 'Roboto', Arial, sans-serif;
+
+  /* Color corporativo La Salle */
+  --tblr-primary: #143DC1;
+  --tblr-primary-rgb: 20, 61, 193;
+  --tblr-link-color: #143DC1;
+  --tblr-link-color-rgb: 20, 61, 193;
+
+  /* Menú principal de GLPI */
+  --glpi-mainmenu-bg: #143DC1;
+  --glpi-mainmenu-fg: #FFFFFF;
+
+  /* Colores auxiliares */
+  --tblr-primary-fg: #FFFFFF;
+  --tblr-focus-ring-color: rgba(20, 61, 193, 0.25);
+}
+
+body.helpdesk {
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+/* Formularios y elementos de texto */
+body.helpdesk input,
+body.helpdesk select,
+body.helpdesk textarea,
+body.helpdesk button {
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+/* No sobrescribir las fuentes de iconos */
+body.helpdesk i,
+body.helpdesk svg,
+body.helpdesk [class^="ti-"],
+body.helpdesk [class*=" ti-"],
+body.helpdesk [class^="fa-"],
+body.helpdesk [class*=" fa-"] {
+    font-family: inherit;
+}
+body.helpdesk .topbar{background:#021042 !important}
+body.helpdesk .search-banner{background:linear-gradient(135deg,#143DC1 0%,#021042 100%) !important}
+body.helpdesk .search-banner h1{color:#fff !important}
+body.helpdesk .btn-primary{background:#143DC1 !important;border-color:#143DC1 !important;color:#fff !important}
+body.helpdesk a{color:#143DC1}
+/* Ilustracions La Salle */
+.search-banner .scene svg{display:none !important}
+.search-banner .scene{background-repeat:no-repeat;background-size:contain}
+.search-banner .scene-left{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 424" fill="none"%3E%3Cpolygon points="6,392 561,392 555,398 0,398" fill="%238FA8F5"/%3E%3Cpolygon points="49,356 379,356 370,392 40,392" fill="%234D6FE0"/%3E%3Cpolygon points="69,330 339,330 332,356 62,356" fill="%238FA8F5"/%3E%3Cdefs%3E%3Cmask id="m" maskUnits="userSpaceOnUse" x="90" y="70" width="900" height="670"%3E%3Crect x="90" y="70" width="900" height="670" fill="%23fff"/%3E%3Cpath fill="%23000" d="M188.42,700.31c0,2.18-.34,4.19-1.01,6.02-.68,1.84-1.68,3.43-3.02,4.77-1.34,1.35-3,2.41-5,3.17-1.99.76-4.29,1.14-6.9,1.14s-4.96-.37-6.95-1.14-3.66-1.82-5-3.17c-1.33-1.34-2.34-2.94-3.02-4.77-.68-1.83-1.02-3.83-1.02-6.02v-22.59h8.35v22.27c0,1.15.19,2.2.56,3.17.38.97.9,1.81,1.58,2.51.68.71,1.49,1.27,2.43,1.66.95.4,1.97.6,3.07.6s2.12-.2,3.05-.6c.93-.39,1.73-.95,2.41-1.66.68-.7,1.2-1.54,1.58-2.51.38-.97.56-2.03.56-3.17v-22.27h8.34v22.59Z"/%3E%3Cpath fill="%23000" d="M196.51,677.72h10.9l15.47,25.55h.1v-25.55h8.02v36.76h-10.49l-15.88-26.17h-.1v26.17h-8.02v-36.76Z"/%3E%3Cpath fill="%23000" d="M240.08,677.72h8.56v36.76h-8.56v-36.76Z"/%3E%3Cpath fill="%23000" d="M253.14,677.72h9.61l9.45,24.09h.1l9.61-24.09h9.02l-15.77,36.76h-6.75l-15.28-36.76Z"/%3E%3Cpath fill="%23000" d="M295.87,677.72h26.4v7.48h-17.84v6.85h16.85v7.47h-16.85v7.48h18.83v7.47h-27.39v-36.76Z"/%3E%3Cpath fill="%23000" d="M328.47,677.72h15.04c1.97,0,3.85.19,5.62.55s3.33.97,4.67,1.82c1.33.85,2.39,1.98,3.18,3.42.79,1.44,1.18,3.23,1.18,5.37,0,2.59-.71,4.81-2.14,6.62s-3.51,2.97-6.26,3.45l9.88,15.52h-10.26l-8.12-14.7h-4.23v14.7h-8.56v-36.76ZM337.03,692.93h5.05c.77,0,1.59-.02,2.44-.07s1.64-.21,2.33-.48c.7-.26,1.27-.66,1.73-1.22.45-.55.69-1.33.69-2.34,0-.93-.2-1.67-.6-2.23-.4-.55-.91-.97-1.54-1.27-.62-.29-1.33-.5-2.14-.6s-1.59-.16-2.36-.16h-5.6v8.36Z"/%3E%3Cpath fill="%23000" d="M383.79,686.7c-.7-.83-1.64-1.44-2.83-1.84-1.19-.39-2.32-.6-3.37-.6-.63,0-1.27.07-1.92.21-.66.14-1.28.36-1.87.65-.59.3-1.06.68-1.43,1.17-.37.49-.55,1.07-.55,1.77,0,1.11.44,1.95,1.32,2.54s1.98,1.1,3.32,1.51c1.33.41,2.77.83,4.31,1.24,1.53.42,2.97,1.01,4.3,1.77,1.34.76,2.44,1.79,3.32,3.07.88,1.27,1.32,2.99,1.32,5.14s-.4,3.82-1.21,5.34c-.81,1.53-1.89,2.79-3.27,3.79-1.37,1-2.96,1.75-4.77,2.23-1.81.49-3.72.72-5.74.72-2.52,0-4.86-.36-7.02-1.09-2.16-.72-4.17-1.9-6.04-3.53l6.09-6.34c.88,1.12,1.98,1.97,3.32,2.57,1.33.61,2.72.91,4.14.91.69,0,1.4-.08,2.11-.24s1.35-.38,1.92-.69c.56-.32,1.02-.71,1.37-1.2s.52-1.05.52-1.72c0-1.11-.45-1.97-1.34-2.61-.9-.64-2.03-1.19-3.37-1.64-1.35-.44-2.82-.9-4.39-1.34-1.58-.45-3.04-1.05-4.39-1.82s-2.48-1.77-3.37-3.02c-.89-1.24-1.34-2.88-1.34-4.93s.41-3.7,1.24-5.19,1.92-2.74,3.29-3.74c1.37-1,2.96-1.76,4.75-2.25,1.79-.51,3.64-.75,5.54-.75,2.2,0,4.32.29,6.37.88,2.05.59,3.9,1.58,5.54,2.97l-5.87,6.07Z"/%3E%3Cpath fill="%23000" d="M397.61,677.72h8.56v36.76h-8.56v-36.76Z"/%3E%3Cpath fill="%23000" d="M423.14,684.88h-11.09v-7.16h30.74v7.16h-11.09v29.6h-8.56v-29.6Z"/%3E%3Cpath fill="%23000" d="M456.07,677.72h7.08l16.9,36.76h-9.66l-3.35-7.79h-15.09l-3.24,7.79h-9.44l16.79-36.76ZM459.36,688.42l-4.72,11.42h9.49l-4.77-11.42Z"/%3E%3Cpath fill="%23000" d="M488.72,684.88h-11.09v-7.16h30.74v7.16h-11.09v29.6h-8.56v-29.6Z"/%3E%3Cpath fill="%23000" d="M529.91,677.72h14.51c1.91,0,3.72.19,5.43.55,1.72.36,3.21.97,4.51,1.82,1.29.85,2.31,1.98,3.06,3.42.76,1.44,1.14,3.23,1.14,5.37,0,2.59-.68,4.81-2.06,6.62s-3.39,2.97-6.04,3.45l9.52,15.52h-9.89l-7.84-14.7h-4.08v14.7h-8.26v-36.76ZM538.17,692.93h4.87c.74,0,1.53-.02,2.36-.07.83-.05,1.58-.21,2.25-.48.67-.26,1.22-.66,1.67-1.22.44-.55.66-1.33.66-2.34,0-.93-.2-1.67-.58-2.23-.39-.55-.88-.97-1.48-1.27-.6-.29-1.29-.5-2.06-.6-.78-.1-1.54-.16-2.28-.16h-5.4v8.36Z"/%3E%3Cpath fill="%23000" d="M577.09,677.72h6.83l16.31,36.76h-9.32l-3.22-7.79h-14.56l-3.13,7.79h-9.11l16.21-36.76ZM580.27,688.42l-4.55,11.42h9.16l-4.61-11.42Z"/%3E%3Cpath fill="%23000" d="M604.6,677.72h12.74l8.81,23.99h.1l8.86-23.99h12.69v36.76h-8.42v-28.19h-.11l-10.04,28.19h-6.43l-9.66-28.19h-.11v28.19h-8.42v-36.76Z"/%3E%3Cpath fill="%23000" d="M655.13,696.11c0-2.95.51-5.61,1.52-8,1.02-2.39,2.44-4.42,4.26-6.1,1.82-1.68,3.97-2.97,6.47-3.88,2.49-.9,5.22-1.34,8.19-1.34s5.68.44,8.18,1.34c2.5.91,4.65,2.19,6.47,3.88,1.82,1.67,3.23,3.71,4.26,6.1,1.01,2.39,1.52,5.05,1.52,8s-.51,5.6-1.52,7.99c-1.02,2.39-2.44,4.42-4.26,6.11-1.82,1.67-3.97,2.97-6.47,3.87-2.49.9-5.22,1.34-8.18,1.34s-5.69-.44-8.19-1.34c-2.5-.9-4.65-2.19-6.47-3.87-1.82-1.68-3.23-3.72-4.26-6.11-1.01-2.39-1.52-5.05-1.52-7.99ZM663.8,696.11c0,1.73.28,3.31.83,4.74.56,1.44,1.35,2.69,2.39,3.74s2.27,1.88,3.71,2.47c1.45.59,3.06.88,4.85.88s3.39-.29,4.84-.88,2.68-1.42,3.71-2.47,1.83-2.3,2.39-3.74c.55-1.44.83-3.02.83-4.74s-.28-3.28-.83-4.73c-.56-1.45-1.35-2.71-2.39-3.76s-2.26-1.87-3.71-2.46-3.06-.89-4.84-.89-3.4.3-4.85.89c-1.44.59-2.68,1.41-3.71,2.46s-1.83,2.32-2.39,3.76c-.55,1.46-.83,3.04-.83,4.73Z"/%3E%3Cpath fill="%23000" d="M702.12,677.72h11.12l15.78,25.55h.1v-25.55h8.19v36.76h-10.7l-16.21-26.17h-.1v26.17h-8.19v-36.76Z"/%3E%3Cpath fill="%23000" d="M763.78,677.72h8.57v29.29h15.85v7.47h-24.42v-36.76Z"/%3E%3Cpath fill="%23000" d="M792.71,677.72h8.57v29.29h15.85v7.47h-24.42v-36.76Z"/%3E%3Cpath fill="%23000" d="M851.87,700.31c0,2.18-.34,4.19-1.03,6.02-.7,1.84-1.74,3.43-3.11,4.77-1.36,1.35-3.08,2.41-5.13,3.17s-4.41,1.14-7.08,1.14-5.08-.37-7.13-1.14c-2.06-.76-3.76-1.82-5.14-3.17-1.37-1.34-2.41-2.94-3.1-4.77-.69-1.83-1.04-3.83-1.04-6.02v-22.59h8.57v22.27c0,1.15.19,2.2.57,3.17.39.97.93,1.81,1.62,2.51.69.71,1.53,1.27,2.5,1.66.96.4,2.02.6,3.15.6s2.18-.2,3.13-.6c.95-.39,1.77-.95,2.47-1.66.69-.7,1.23-1.54,1.61-2.51s.58-2.03.58-3.17v-22.27h8.56v22.59Z"/%3E%3Cpath fill="%23000" d="M859.55,677.72h8.57v29.29h15.85v7.47h-24.42v-36.76Z"/%3E%3Cpath fill="%23000" d="M889.57,677.72h8.57v29.29h15.85v7.47h-24.42v-36.76Z"/%3E%3C/mask%3E%3C/defs%3E%3Cg transform="translate(70,129) scale(0.3) translate(-90,-70)"%3E%3Cg mask="url(%23m)"%3E%3Cg%3E%3Cpath fill="%23fff" d="M90,653v84.69h900v-84.69H90Z"/%3E%3Cpath fill="%23fff" d="M184.28,607.01c-53.57,0-91.15-33.4-94.28-83.15h40.7c3.13,32.35,23.31,49.75,54.27,49.75,26.44,0,43.14-13.22,43.14-30.61,0-18.79-11.13-27.14-43.83-41.05l-31.31-11.48c-39.31-16-56.01-37.57-56.01-67.84,0-38.96,31.31-66.79,75.49-66.79,49.4,0,86.62,30.27,89.06,72.36h-39.31c-3.48-23.66-22.61-39.31-48.7-39.31-22.61,0-38.62,13.22-38.62,31.31,0,16.35,10.78,25.74,38.62,36.18l29.22,10.78c45.57,17.74,63.66,38.27,63.66,70.97,0,41.05-33.05,68.88-82.1,68.88Z"/%3E%3Cpolygon fill="%23fff" points="266.03 280 129.31 280 120.61 315.83 256.99 315.83 266.03 280"/%3E%3Cpolygon fill="%23fff" points="181.49 72.31 142.18 72.31 90 280 129.31 280 181.49 72.31"/%3E%3Cpolygon fill="%23fff" points="658.1 567.7 521.38 567.7 512.68 603.53 649.05 603.53 658.1 567.7"/%3E%3Cpolygon fill="%23fff" points="573.56 360.01 534.25 360.01 482.07 567.7 521.38 567.7 573.56 360.01"/%3E%3Cpolygon fill="%23fff" points="834.13 567.7 697.41 567.7 688.71 603.53 825.09 603.53 834.13 567.7"/%3E%3Cpolygon fill="%23fff" points="749.59 360.01 710.28 360.01 658.1 567.7 697.41 567.7 749.59 360.01"/%3E%3Cpath fill="%23fff" d="M340.48,215.99l35.48-143.68,34.09,143.68h-69.58ZM413.54,72.31h-76.88l-60.88,243.52h39.66l15.31-65.05h88.71l15.31,65.05h39.31l-60.53-243.52Z"/%3E%3Cpath fill="%23fff" d="M340.48,503.69l35.48-143.68,34.09,143.68h-69.58ZM413.54,360.01h-76.88l-60.88,243.52h39.66l15.31-65.05h88.71l15.31,65.05h39.31l-60.53-243.52Z"/%3E%3Crect fill="%23fff" x="868.59" y="461.59" width="113.76" height="34.44"/%3E%3Crect fill="%23fff" x="873.11" y="568.4" width="116.89" height="35.14"/%3E%3Crect fill="%23fff" x="871.37" y="360.01" width="116.89" height="34.79"/%3E%3Crect fill="%23fff" x="852.24" y="360.01" width="39.66" height="243.52"/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cpolygon points="428,300 528,300 510,392 410,392" fill="%230A2A8F" opacity=".55"/%3E%3Cpolygon points="410,256 510,256 492,348 392,348" fill="%234D6FE0" opacity=".8"/%3E%3Crect x="388" y="150" width="124" height="76" rx="14" fill="%23fff"/%3E%3Cpath d="M420 226 l-8 26 l30 -26 z" fill="%23fff"/%3E%3Crect x="408" y="172" width="84" height="9" rx="4.5" fill="%234D6FE0"/%3E%3Crect x="408" y="192" width="54" height="9" rx="4.5" fill="%238FA8F5"/%3E%3C/svg%3E');background-position:left bottom}
+.search-banner .scene-right{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 424" fill="none"%3E%3Cpolygon points="6,392 561,392 555,398 0,398" fill="%238FA8F5"/%3E%3Cpolygon points="69,356 399,356 390,392 60,392" fill="%234D6FE0"/%3E%3Crect x="110" y="214" width="290" height="148" rx="10" fill="%23fff"/%3E%3Crect x="124" y="228" width="262" height="120" rx="4" fill="%230A2A8F"/%3E%3Cpolygon points="124,228 194,228 194,348 124,348" fill="%234D6FE0"/%3E%3Crect x="212" y="246" width="150" height="9" rx="4.5" fill="%23fff"/%3E%3Crect x="212" y="268" width="110" height="9" rx="4.5" fill="%23fff" opacity=".6"/%3E%3Crect x="212" y="290" width="140" height="9" rx="4.5" fill="%23fff" opacity=".6"/%3E%3Crect x="212" y="312" width="90" height="9" rx="4.5" fill="%23fff" opacity=".6"/%3E%3Ccircle cx="159" cy="288" r="22" fill="%23fff"/%3E%3Cpath d="M149 288 l7 8 l14 -17" stroke="%234D6FE0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/%3E%3Cpolygon points="84,362 464,362 450,372 70,372" fill="%238FA8F5"/%3E%3Crect x="300" y="96" width="150" height="76" rx="16" fill="%23fff"/%3E%3Cpath d="M394 172 l12 26 l8 -26 z" fill="%23fff"/%3E%3Ccircle cx="338" cy="134" r="8" fill="%234D6FE0"/%3E%3Ccircle cx="375" cy="134" r="8" fill="%234D6FE0"/%3E%3Ccircle cx="412" cy="134" r="8" fill="%234D6FE0"/%3E%3Ccircle cx="150" cy="130" r="42" fill="%238FA8F5"/%3E%3Cpath d="M122 130 a28 28 0 0 1 56 0" stroke="%230A2A8F" stroke-width="8" stroke-linecap="round"/%3E%3Crect x="114" y="128" width="14" height="26" rx="7" fill="%230A2A8F"/%3E%3Crect x="172" y="128" width="14" height="26" rx="7" fill="%230A2A8F"/%3E%3Cpath d="M180 152 q0 14 -22 14" stroke="%230A2A8F" stroke-width="5" stroke-linecap="round"/%3E%3Cpolygon points="464,250 504,250 490,392 450,392" fill="%238FA8F5" opacity=".5"/%3E%3Cpolygon points="504,250 544,250 530,392 490,392" fill="%234D6FE0" opacity=".7"/%3E%3C/svg%3E');background-position:right bottom}
+.search-banner h1{font-size:0 !important;line-height:1.2}
+.search-banner h1::after{font-size:2.6rem;font-weight:700;color:#fff;content:"Com et podem ajudar?"}
+html[lang^="es"] .search-banner h1::after{content:"¿Cómo podemos ayudarte?"}
+html[lang^="en"] .search-banner h1::after{content:"How can we help you?"}
+
+
+/* ===== FAQ: estils dels articles (inici) ===== */
+.faq-intro{font-size:1.05rem;line-height:1.55;background:#E8ECF9;border-left:4px solid #143DC1;padding:14px 18px;border-radius:10px;margin:0 0 20px;color:#021042}
+.faq-titol{font-weight:700;font-size:1.05rem;color:#021042;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid #E1E5F2}
+ol.faq-pasos{list-style:none;counter-reset:faqpas;padding:0;margin:0 0 18px}
+ol.faq-pasos>li{counter-increment:faqpas;position:relative;padding:12px 16px 12px 58px;margin:0 0 8px;background:#fff;border:1px solid #E1E5F2;border-radius:12px;line-height:1.5}
+ol.faq-pasos>li::before{content:counter(faqpas);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#143DC1;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+ul.faq-llista{list-style:none;padding:0;margin:0 0 18px}
+ul.faq-llista>li{position:relative;padding:10px 14px 10px 40px;margin:0 0 6px;background:#F7F8FC;border-radius:10px;line-height:1.5}
+ul.faq-llista>li::before{content:"";position:absolute;left:16px;top:18px;width:10px;height:10px;border-radius:50%;background:#143DC1}
+.faq-avis{background:#FFF6E6;border-left:4px solid #F5A623;padding:12px 16px;border-radius:10px;margin:16px 0;color:#5A3B00}
+.faq-si-falla{background:#F2F4FA;border:1px dashed #B9C3E3;padding:12px 16px;border-radius:10px;margin:16px 0;color:#021042}
+a.faq-boto,a.faq-boto:visited{display:inline-block;background:#143DC1;color:#fff !important;padding:10px 20px;border-radius:999px;font-weight:600;text-decoration:none !important;margin:6px 0}
+a.faq-boto:hover{background:#0F2F96}
+/* -- Vista de l'article (portal) -- */
+body.helpdesk main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)){background:#fff;border-radius:16px;padding:32px 40px 8px;box-shadow:0 2px 14px rgba(2,16,66,.08);max-width:980px;margin:24px auto}
+body.helpdesk main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .form-field:first-child{display:none}
+body.helpdesk main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .form-field .col-form-label.fs-2{display:none}
+body.helpdesk main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .form-field:nth-child(2) .form-control-plaintext{display:block;font-size:1.8rem;font-weight:700;line-height:1.25;color:#021042;padding:0 0 14px;margin-bottom:10px;border-bottom:3px solid #143DC1}
+body.helpdesk main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .card-footer{font-weight:400 !important;font-size:.85rem;color:#6B7499;background:transparent;border-top:1px solid #E1E5F2;margin:24px -40px 0 !important;padding:14px 40px}
+/* ===== FAQ: estils dels articles (fi) ===== */
+
+/* ======= Iconos ======== */
+
+/* ======= Report a Issue ======== */
+
+/* ocultar SVG original */
+body.helpdesk a.card[href*="/Form/Render/3"] svg {
+    display: none !important;
+}
+
+
+/* Crear nuevo icono */
+body.helpdesk a.card[href*="/Form/Render/3"] .aspect-ratio-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+body.helpdesk a.card[href*="/Form/Render/3"] .aspect-ratio-1::before {
+    content: "report";
+    font-family: "Material Symbols Outlined" !important;
+    font-size: 70px;
+    color: #000000;
+
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/* ======= Your tickets ======== */
+
+/* ocultar SVG original */
+body.helpdesk a.card[href*="ticket.php"] svg {
+    display: none !important;
+}
+
+
+/* Crear nuevo icono */
+body.helpdesk a.card[href*="ticket.php"] .aspect-ratio-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+body.helpdesk a.card[href*="ticket.php"] .aspect-ratio-1::before {
+    content: "mark_unread_chat_alt";
+    font-family: "Material Symbols Outlined" !important;
+    font-size: 70px;
+    color: #000000;
+
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/* ======= Services Catalogue ======== */
+
+/* ocultar SVG original */
+body.helpdesk a.card[href*="/ServiceCatalog"] svg {
+    display: none !important;
+}
+
+
+/* Crear nuevo icono */
+body.helpdesk a.card[href*="/ServiceCatalog"] .aspect-ratio-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+body.helpdesk a.card[href*="/ServiceCatalog"] .aspect-ratio-1::before {
+    content: "menu_book";
+    font-family: "Material Symbols Outlined" !important;
+    font-size: 70px;
+    color: #000000;
+
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/* ======= FAQs ======== */
+
+/* ocultar SVG original */
+body.helpdesk a.card[href*="/front/helpdesk.faq.php"] svg {
+    display: none !important;
+}
+
+
+/* Crear nuevo icono */
+body.helpdesk a.card[href*="/front/helpdesk.faq.php"] .aspect-ratio-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+body.helpdesk a.card[href*="/front/helpdesk.faq.php"] .aspect-ratio-1::before {
+    content: "contact_support";
+    font-family: "Material Symbols Outlined" !important;
+    font-size: 70px;
+    color: #000000;
+
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/* ======= Security Issue ======== */
+
+/* ocultar SVG original */
+body.helpdesk a.card[href*="/Form/Render/5"] svg {
+    display: none !important;
+}
+
+
+/* Crear nuevo icono */
+body.helpdesk a.card[href*="/Form/Render/5"] .aspect-ratio-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+body.helpdesk a.card[href*="/Form/Render/5"] .aspect-ratio-1::before {
+    content: "shield_question";
+    font-family: "Material Symbols Outlined" !important;
+    font-size: 70px;
+    color: #000000;
+
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/* ======= Laptop loan ======== */
+
+/* ocultar SVG original */
+body.helpdesk a.card[href*="/Form/Render/6"] svg {
+    display: none !important;
+}
+
+
+/* Crear nuevo icono */
+body.helpdesk a.card[href*="/Form/Render/6"] .aspect-ratio-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+body.helpdesk a.card[href*="/Form/Render/6"] .aspect-ratio-1::before {
+    content: "laptop_mac";
+    font-family: "Material Symbols Outlined" !important;
+    font-size: 70px;
+    color: #000000;
+
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/* ===== COLOR CORPORATIVO INTERFAZ INTERNA ===== */
+
+:root {
+  --tblr-primary: #143DC1 !important;
+  --tblr-primary-rgb: 20, 61, 193 !important;
+  --tblr-link-color: #143DC1 !important;
+  --tblr-link-color-rgb: 20, 61, 193 !important;
+
+  --glpi-mainmenu-bg: #143DC1 !important;
+  --glpi-mainmenu-fg: #FFFFFF !important;
+}
+
+/* Menú lateral completo */
+body:not(.helpdesk) aside.navbar,
+body:not(.helpdesk) .navbar-vertical,
+body:not(.helpdesk) #navbar-menu {
+  background-color: #143DC1 !important;
+}
+
+/* Elementos internos del menú */
+body:not(.helpdesk) aside.navbar .navbar-collapse,
+body:not(.helpdesk) aside.navbar .navbar-nav {
+  background-color: #143DC1 !important;
+}

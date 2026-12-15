@@ -68,7 +68,8 @@ svg,
 = 4. PORTAL SELF SERVICE
 ======================================================================*/
 /* Barra superior */
-.topbar{background:#021042 !important}
+//.topbar{background:#143DC1 !important}
+.topbar{background:linear-gradient(135deg,#143DC1 0%,#021042 100%) !important}
 /* Banner */
 body.helpdesk .search-banner{background:linear-gradient(135deg,#143DC1 0%,#021042 100%) !important}
 /* Tarjetas */
@@ -116,17 +117,7 @@ main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.f
 main#page > div:has(.rich_text_container :is(.faq-intro,.faq-titol,.faq-pasos,.faq-llista)) > .card-footer{font-weight:400 !important;font-size:.85rem;color:#6B7499;background:transparent;border-top:1px solid #E1E5F2;margin:24px -40px 0 !important;padding:14px 40px}
 
 /*======================================================================
-= 6. CATÁLOGO DE SERVICIOS
-======================================================================*/
-
-/* Tarjetas */
-
-/* Categorías */
-
-/* Vista detalle */
-
-/*======================================================================
-= 7. ICONOS PERSONALIZADOS HOME PAGE
+= 6. ICONOS PERSONALIZADOS HOME PAGE
 ======================================================================*/
 
 /*----------------------------------------------------
@@ -210,7 +201,7 @@ a[href*="/Form/Render/6"] .aspect-ratio-1::before{
 }
 
 /*======================================================================
-= 8. ICONOS PERSONALIZADOS CATÁLOGO DE SERVICIO
+= 7. ICONOS PERSONALIZADOS CATÁLOGO DE SERVICIO
 ======================================================================*/
 
 /*----------------------------------------------------
@@ -307,7 +298,7 @@ Request a service
 }
 
 /*======================================================================
-= 9. BACKEND GLPI
+= 8. BACKEND GLPI
 ======================================================================*/
 
 /*----------------------------------------------------
@@ -384,7 +375,7 @@ body.helpdesk [class^="fa-"],
 body.helpdesk [class*=" fa-"] {
     font-family: inherit;
 }
-body.helpdesk .topbar{background:#021042 !important}
+body.helpdesk .topbar{background:#143DC1 !important}
 body.helpdesk .search-banner{background:linear-gradient(135deg,#143DC1 0%,#021042 100%) !important}
 body.helpdesk .search-banner h1{color:#fff !important}
 body.helpdesk .btn-primary{background:#143DC1 !important;border-color:#143DC1 !important;color:#fff !important}
